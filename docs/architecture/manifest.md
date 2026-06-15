@@ -3,7 +3,7 @@ type: manifest
 project: apiconf
 generated: "2026-06-12"
 source: /Users/rudy/development/projects/apiconf/docs/architecture
-reconciled_at: 68fe6ab51e630b888b6df66070d32de03e5ed60b
+reconciled_at: ddfc24de65a4b1e9da4640f038e5e59c9041fddf
 ---
 
 # apiconf Manifest

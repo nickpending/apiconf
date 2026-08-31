@@ -4,7 +4,7 @@ subtype: decisions
 project: "apiconf"
 status: active
 created: "2026-03-30"
-updated: "2026-06-12"
+updated: "2026-08-31"
 tags: [architecture, decisions]
 ---
 
@@ -47,6 +47,12 @@ Architectural decisions and their rationale. Most recent first.
 **Context:** Needed a human-readable, editable config format for API keys.
 **Choice:** Single TOML file at `~/.config/apiconf/config.toml` with `[keys.*]` and `[apps.*]` sections.
 **Why:** TOML is readable, widely supported (stdlib in Python 3.11+, smol-toml for TS, toml crate for Rust). XDG-compliant path. Single file is simpler than per-project configs for credentials.
+
+## Two-Tier Keys/Apps Model
+
+**Context:** Developers running multiple LLM-powered tools often need more than one key per provider — personal, work, per-project — which collide on standard env var names like `ANTHROPIC_API_KEY`. A flat store keyed only by provider name can't represent that. apiconf originated as a pivot from llmconf (a config mapper); apiconf layered centralized key storage on top of the same idea.
+**Choice:** Split the config into two layers: `[keys.*]` holds named credentials (raw value + provider tag), `[apps.*]` holds profiles that map a provider to which named key that app should use.
+**Why:** Decouples "which credential exists" from "which app uses it," so one provider can have multiple named keys without any implicit default. This is the mechanism that makes the "convention is the API" model (canonical provider names → predictable accessors/env vars) actually work under multi-key-per-provider conditions — captured retroactively here from `docs/IDEA.md`, the project's founding vision doc, since it predates and motivates every other TOML-shape decision in this log.
 
 ## Multi-Language Implementation
 

@@ -1,9 +1,9 @@
 ---
 type: manifest
 project: apiconf
-generated: "2026-08-31"
-source: /var/folders/8z/4w5h9d0s1dl9l8b2wqsfmvbh0000gn/T/tmp.dDuGHCp0Yc/apiconf-arch/docs/architecture
-reconciled_at: 487a54a7aea0fe49736381f033fbe82b6d8c459f
+generated: "2026-09-07"
+source: /var/folders/8z/4w5h9d0s1dl9l8b2wqsfmvbh0000gn/T/tmp.JDuyM2mvGg/apiconf-arch/docs/architecture
+reconciled_at: 505e104e83bbe8ef746fa335dcd69672f2d04309
 ---
 
 # apiconf Manifest
@@ -18,6 +18,5 @@ reconciled_at: 487a54a7aea0fe49736381f033fbe82b6d8c459f
 
 ## Where to look
 
-- Decisions: /var/folders/8z/4w5h9d0s1dl9l8b2wqsfmvbh0000gn/T/tmp.dDuGHCp0Yc/apiconf-arch/docs/architecture/decisions.md
-- Contracts: /var/folders/8z/4w5h9d0s1dl9l8b2wqsfmvbh0000gn/T/tmp.dDuGHCp0Yc/apiconf-arch/docs/architecture/boundaries.md
-</content>
+- Decisions: /var/folders/8z/4w5h9d0s1dl9l8b2wqsfmvbh0000gn/T/tmp.JDuyM2mvGg/apiconf-arch/docs/architecture/decisions.md
+- Contracts: /var/folders/8z/4w5h9d0s1dl9l8b2wqsfmvbh0000gn/T/tmp.JDuyM2mvGg/apiconf-arch/docs/architecture/boundaries.md

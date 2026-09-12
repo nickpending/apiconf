@@ -1,9 +1,9 @@
 ---
 type: manifest
 project: apiconf
-generated: "2026-09-11"
-source: /tmp/arch-refresh/apiconf-arch/docs/architecture
-reconciled_at: 4150eff7cef977e67ca4aac4798cf7123b6bab19
+generated: "2026-09-12"
+source: /var/folders/8z/4w5h9d0s1dl9l8b2wqsfmvbh0000gn/T/tmp.9DSsJUCox8/apiconf-arch/docs/architecture
+reconciled_at: e6465b5427eab82c843a816d752a2dafdf68d29c
 ---
 
 # apiconf Manifest
@@ -18,6 +18,6 @@ reconciled_at: 4150eff7cef977e67ca4aac4798cf7123b6bab19
 
 ## Where to look
 
-- Decisions: /tmp/arch-refresh/apiconf-arch/docs/architecture/decisions.md
-- Contracts: /tmp/arch-refresh/apiconf-arch/docs/architecture/boundaries.md
-- Vision: /tmp/arch-refresh/apiconf-arch/docs/IDEA.md
+- Decisions: /var/folders/8z/4w5h9d0s1dl9l8b2wqsfmvbh0000gn/T/tmp.9DSsJUCox8/apiconf-arch/docs/architecture/decisions.md
+- Contracts: /var/folders/8z/4w5h9d0s1dl9l8b2wqsfmvbh0000gn/T/tmp.9DSsJUCox8/apiconf-arch/docs/architecture/boundaries.md
+- Vision: /var/folders/8z/4w5h9d0s1dl9l8b2wqsfmvbh0000gn/T/tmp.9DSsJUCox8/apiconf-arch/docs/IDEA.md

@@ -1,9 +1,9 @@
 ---
 type: manifest
 project: apiconf
-generated: "2026-09-14"
+generated: "2026-09-16"
 source: /Users/rudy/development/projects/apiconf/docs/architecture
-reconciled_at: 5cbe473f0319d11d8db565b4b165fc33ed864a03
+reconciled_at: 7bb029c970f2072f17ce90f2ad7e3cc9f12366f4
 ---
 
 # apiconf Manifest

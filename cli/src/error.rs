@@ -38,8 +38,14 @@ pub enum ApiconfError {
     #[error("API key cannot be empty")]
     EmptyKey,
 
-    #[error("API key contains invalid characters (NUL bytes)")]
+    #[error("API key contains invalid characters (NUL bytes or line breaks)")]
     InvalidKey,
+
+    #[error("--stdin reads a key piped on standard input; run without --stdin to be prompted")]
+    StdinIsTerminal,
+
+    #[error("Failed to read API key: {0}")]
+    KeyInput(#[source] std::io::Error),
 }
 
 impl ApiconfError {
@@ -51,10 +57,11 @@ impl ApiconfError {
             | ApiconfError::KeyExists(_)
             | ApiconfError::AppExists(_)
             | ApiconfError::EmptyKey
-            | ApiconfError::InvalidKey => 1,
+            | ApiconfError::InvalidKey
+            | ApiconfError::StdinIsTerminal => 1,
 
             // System errors: exit code 2
-            ApiconfError::Config(_) => 2,
+            ApiconfError::Config(_) | ApiconfError::KeyInput(_) => 2,
         }
     }
 }

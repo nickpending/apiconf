@@ -109,10 +109,20 @@ apiconf keys add anthropic --name anthropic-work
 apiconf apps add myapp anthropic --key anthropic-work
 ```
 
+### Adding a key from a program
+
+`--stdin` reads the key from standard input instead of prompting, so a script or service can store a key without a terminal and without putting it in argv:
+
+```bash
+printf '%s' "$KEY" | apiconf keys add anthropic --name anthropic-ci --stdin
+```
+
+One trailing newline is dropped. An empty key, or one containing a NUL byte or a line break, is refused. `--stdin` refuses to read from a terminal; drop it to be prompted.
+
 ## 📖 CLI reference
 
 ```
-apiconf keys add <provider> [--name <name>] [--force]
+apiconf keys add <provider> [--name <name>] [--force] [--stdin]
 apiconf keys list
 apiconf keys remove <name>
 

@@ -42,6 +42,9 @@ enum KeysCommand {
         /// Overwrite existing key
         #[arg(short, long)]
         force: bool,
+        /// Read the key from standard input instead of prompting
+        #[arg(long)]
+        stdin: bool,
     },
     /// List all configured keys
     List,
@@ -92,7 +95,15 @@ fn main() {
                 provider,
                 name,
                 force,
-            } => keys::add(&provider, name.as_deref(), force),
+                stdin,
+            } => {
+                let source = if stdin {
+                    keys::KeySource::Stdin
+                } else {
+                    keys::KeySource::Prompt
+                };
+                keys::add(&provider, name.as_deref(), force, source)
+            }
             KeysCommand::List => keys::list(),
             KeysCommand::Remove { name } => keys::remove(&name),
         },

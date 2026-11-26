@@ -221,3 +221,13 @@ target
 *.pdb
 **/mutants.out*/
 .bun/
+.claude/worktrees/
+docs/work/*/review.diff
+docs/work/*/job-*.diff
+docs/work/*/.journal.lock
+docs/work/*/.step.lock
+docs/work/*/journal.jsonl
+docs/work/*/.journal.checksum
+docs/work/*/results/
+docs/work/*/shape/
+*.ember-stage

@@ -2,9 +2,6 @@
  * apiconf - Load API keys from shared config for your applications.
  */
 
-// Loader API
-export { load, getKey, getConfigPath, loadConfig, onWarn } from "./loader.js";
-
 // Error classes
 export {
   ApiconfError,
@@ -13,18 +10,18 @@ export {
   KeyNotFoundError,
   ParseError,
 } from "./errors.js";
-
-// Types
-export type { AppConfig, RawConfig, RawKey, RawApp } from "./types.js";
-
+// Loader API
+export { getConfigPath, getKey, load, loadConfig, onWarn } from "./loader.js";
 // Provider registry
 export {
-  KNOWN_DEFAULTS,
-  resolveEnvVar,
   isKnownProvider,
+  KNOWN_DEFAULTS,
   listProviders,
   type ProviderInfo,
+  resolveEnvVar,
 } from "./providers.js";
+// Types
+export type { AppConfig, RawApp, RawConfig, RawKey } from "./types.js";
 
 // Version
 export const VERSION = "0.2.0";

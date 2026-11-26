@@ -120,4 +120,7 @@ def get_key(key_name: str) -> str:
     if "value" not in key_entry:
         raise ParseError(get_config_path(), f"Key '{key_name}' is missing 'value' field")
 
-    return key_entry["value"]
+    value = key_entry["value"]
+    if not isinstance(value, str):
+        raise ParseError(get_config_path(), f"Key '{key_name}' 'value' must be a string")
+    return value

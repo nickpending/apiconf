@@ -1,16 +1,16 @@
 import { describe, expect, it } from "bun:test";
 import {
-  load,
-  getKey,
   ApiconfError,
   AppNotFoundError,
   ConfigNotFoundError,
-  KeyNotFoundError,
-  ParseError,
-  KNOWN_DEFAULTS,
-  resolveEnvVar,
+  getKey,
   isKnownProvider,
+  KeyNotFoundError,
+  KNOWN_DEFAULTS,
   listProviders,
+  load,
+  ParseError,
+  resolveEnvVar,
   VERSION,
 } from "../src/index.js";
 
@@ -95,13 +95,7 @@ describe("provider registry", () => {
 
   it("listProviders returns sorted list", () => {
     const providers = listProviders();
-    expect(providers).toEqual([
-      "anthropic",
-      "elevenlabs",
-      "google-gemini",
-      "ollama",
-      "openai",
-    ]);
+    expect(providers).toEqual(["anthropic", "elevenlabs", "google-gemini", "ollama", "openai"]);
   });
 });
 
@@ -121,9 +115,7 @@ describe("resolveEnvVar", () => {
   });
 
   it("tier 3: replaces hyphens with underscores", () => {
-    expect(resolveEnvVar("google-gemini-custom")).toBe(
-      "GOOGLE_GEMINI_CUSTOM_API_KEY",
-    );
+    expect(resolveEnvVar("google-gemini-custom")).toBe("GOOGLE_GEMINI_CUSTOM_API_KEY");
   });
 
   it("tier 1 overrides tier 2", () => {

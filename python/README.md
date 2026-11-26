@@ -22,10 +22,11 @@ from apiconf import load
 # Load an app's configuration
 config = load("myapp")
 config.anthropic  # Your ANTHROPIC_API_KEY value
-config.openai     # Your OPENAI_API_KEY value
+config.openai  # Your OPENAI_API_KEY value
 
 # Or get a key directly by name
 from apiconf import get_key
+
 key = get_key("anthropic")
 ```
 

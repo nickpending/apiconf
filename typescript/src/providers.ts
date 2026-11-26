@@ -24,10 +24,7 @@ export const KNOWN_DEFAULTS: Record<string, ProviderInfo> = {
  *   2. Known defaults table
  *   3. Convention: PROVIDER_NAME_API_KEY (hyphens become underscores)
  */
-export function resolveEnvVar(
-  provider: string,
-  explicitEnvVar?: string,
-): string {
+export function resolveEnvVar(provider: string, explicitEnvVar?: string): string {
   // Tier 1: explicit
   if (explicitEnvVar) {
     return explicitEnvVar;
@@ -40,7 +37,7 @@ export function resolveEnvVar(
   }
 
   // Tier 3: convention
-  return provider.replace(/-/g, "_").toUpperCase() + "_API_KEY";
+  return `${provider.replace(/-/g, "_").toUpperCase()}_API_KEY`;
 }
 
 /**

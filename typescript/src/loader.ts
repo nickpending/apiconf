@@ -2,19 +2,15 @@
  * Config loader and API for apiconf.
  */
 
-import { readFileSync, existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { parse } from "smol-toml";
-import {
-  AppNotFoundError,
-  ConfigNotFoundError,
-  KeyNotFoundError,
-  ParseError,
-} from "./errors.js";
+import { AppNotFoundError, ConfigNotFoundError, KeyNotFoundError, ParseError } from "./errors.js";
 
 /** Warning handler — replace to suppress or redirect warnings. */
-export let onWarn: (message: string) => void = (msg) => console.warn(msg);
+export const onWarn: (message: string) => void = (msg) => console.warn(msg);
+
 import type { AppConfig, RawConfig, RawKey } from "./types.js";
 
 /**
@@ -59,9 +55,7 @@ function createAppConfig(
   for (const [provider, keyName] of Object.entries(providers)) {
     const keyInfo = keys[keyName];
     if (!keyInfo) {
-      onWarn(
-        `Warning: Key '${keyName}' referenced by app '${appName}' not found, skipping`,
-      );
+      onWarn(`Warning: Key '${keyName}' referenced by app '${appName}' not found, skipping`);
       continue;
     }
     if (!keyInfo.value) {
@@ -77,9 +71,7 @@ function createAppConfig(
         return target[prop as string];
       }
       const available = Object.keys(target).join(", ") || "none";
-      throw new Error(
-        `App '${appName}' has no provider '${prop}'. Available: ${available}`,
-      );
+      throw new Error(`App '${appName}' has no provider '${prop}'. Available: ${available}`);
     },
   }) as AppConfig;
 }
@@ -126,10 +118,7 @@ export function getKey(keyName: string): string {
 
   const keyInfo = keys[keyName];
   if (!keyInfo || typeof keyInfo.value !== "string" || keyInfo.value === "") {
-    throw new ParseError(
-      getConfigPath(),
-      `Key '${keyName}' is missing 'value' field`,
-    );
+    throw new ParseError(getConfigPath(), `Key '${keyName}' is missing 'value' field`);
   }
 
   return keyInfo.value;

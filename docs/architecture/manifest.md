@@ -2,7 +2,7 @@
 type: manifest
 project: apiconf
 generated: "2026-09-16"
-source: /Users/rudy/development/projects/apiconf/docs/architecture
+source: ~/development/projects/apiconf/docs/architecture
 reconciled_at: 7bb029c970f2072f17ce90f2ad7e3cc9f12366f4
 ---
 
@@ -18,6 +18,6 @@ reconciled_at: 7bb029c970f2072f17ce90f2ad7e3cc9f12366f4
 
 ## Where to look
 
-- Decisions: /Users/rudy/development/projects/apiconf/docs/architecture/decisions.md
-- Contracts: /Users/rudy/development/projects/apiconf/docs/architecture/boundaries.md
-- Vision: /Users/rudy/development/projects/apiconf/docs/IDEA.md
+- Decisions: ~/development/projects/apiconf/docs/architecture/decisions.md
+- Contracts: ~/development/projects/apiconf/docs/architecture/boundaries.md
+- Vision: ~/development/projects/apiconf/docs/IDEA.md
